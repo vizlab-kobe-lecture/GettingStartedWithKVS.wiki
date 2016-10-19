@@ -118,8 +118,30 @@ int main( int argc, char** argv )
 kvs::PolygonObject* object = new kvs::PolygonImporter( "~/Project/KVS.data/bunny.ply" );
 ```
 
-作成したオブジェクトを、kvs::glut::ScreenクラスのregisterObjectメソッドを使ってスクリーンに登録します。
+作成したオブジェクトを、kvs::glut::ScreenクラスのregisterObjectメソッドを使ってスクリーンに登録します。オブジェクトの読み込み時に、newによってメモリ確保していますが、スクリーンに登録されたオブジェクトはKVSが管理するので、deleteによるメモリの開放は必要ありません。
 
 ```c++
 screen.registerObject( object );
+```
+
+main.cppを以下のように修正し、動作を確認します。
+
+```c++
+#include <kvs/glut/Application>
+#include <kvs/glut/Screen>
+#include <kvs/PolygonObject>
+#include <kvs/PolygonImporter>
+
+int main( int argc, char** argv )
+{
+    kvs::glut::Application app( argc, argv );
+
+    kvs::glut::Screen screen( &app );
+    screen.show();
+
+    kvs::PolygonObject* object = new kvs::PolygonImporter( "~/Project/KVS.data/bunny.ply" );
+    screen.registerObject( object );
+
+    return app.run();
+}
 ```
