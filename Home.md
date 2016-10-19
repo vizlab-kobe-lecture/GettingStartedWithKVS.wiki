@@ -13,7 +13,7 @@ $ cd Work
 * [演習2. 配列データ](ValueArray)
 * [演習3. オブジェクト](Object)
 * [演習4. ビューワ](Viewer)
-* [演習5. 画像データの可視化](ImageView)
+* [演習5. 画像データの可視化](ImageVis)
 * [演習6. 幾何データの可視化](GeometryVis)
 * [演習7. ボリュームデータの可視化](VolumeVis)
 * [演習8. その他](Misc)
