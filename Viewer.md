@@ -53,7 +53,7 @@ kvs::glut::Screen screen( &app );
 screen.show();
 ```
 
-main.cppを以下のように修正し、動作を確認します。
+先のmain.cppを以下のように修正し、動作を確認します。
 
 ```c++
 int main( int argc, char** argv )
