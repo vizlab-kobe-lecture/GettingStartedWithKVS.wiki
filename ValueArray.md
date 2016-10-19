@@ -296,3 +296,22 @@ case kvs::Type::TypeReal64: { std::cout << "double" << std::endl; break; }
 default: { std::cout << "unknown" << std::endl; break; }
 }
 ```
+
+* 数値配列：asValueArray
+```c++
+kvs::AnyValueArray a( v );
+kvs::Type::TypeID type = a.typeID();
+if ( type == kvs::Type::TypeReal32 )
+{
+    kvs::ValueArray<float> b = a.asValueArray<float>();
+}
+```
+
+* 要素データ：at
+```c++
+kvs::AnyValueArray a( v );
+for ( size_t i = 0; i < a.size(); i++ )
+{
+    std::cout << "a[" << i << "] = " << a.at<int>(i) << std::endl; // i番目の要素がintにキャストされて返される。
+}
+```
