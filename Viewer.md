@@ -118,7 +118,7 @@ int main( int argc, char** argv )
 kvs::PolygonObject* object = new kvs::PolygonImporter( "~/Project/KVS.data/bunny.ply" );
 ```
 
-作成したオブジェクトを、kvs::glut::ScreenクラスのregisterObjectメソッドを使ってスクリーンに登録します。オブジェクトの読み込み時に、newによってメモリ確保していますが、スクリーンに登録されたオブジェクトはKVSが管理するので、deleteによるメモリの開放は必要ありません。
+作成したオブジェクトを、kvs::glut::ScreenクラスのregisterObjectメソッドを使ってスクリーンに登録します。オブジェクトの読み込み時に、newによってメモリ確保していますが、スクリーンに登録されたオブジェクトはKVSが管理するので、deleteによるメモリの開放処理は必要ありません。
 
 ```c++
 screen.registerObject( object );
@@ -145,3 +145,13 @@ int main( int argc, char** argv )
     return app.run();
 }
 ```
+
+保存が出来れば、以下の手順でコンパイルした後、プログラムを実行しサンプルデータのbunnyがウィンドウに表示されていることを確認してください。
+
+```
+$ kvsmake -G
+$ kvsmake
+$ ./4.2
+```
+
+表示されているオブジェクトはマウスで操作することが可能です。画面上で、マウスの左ボタンをドラッグすると回転、コントロールキーを押しながらドラッグすると平行移動、シフトキーを押しながらドラッグすると拡大・縮小することができます。これらの機能は、あらかじめスクリーンクラス内に実装されているため、利用者が改めて実装する必要はありません。
