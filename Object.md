@@ -94,6 +94,102 @@ $ ./3.1
 ## 3.2 線分オブジェクト
 線分オブジェクト（ラインオブジェクト）は、点を接続することによって表現することが可能なため、先に説明した点オブジェクトの情報に加え、点の接続情報を持ちます。
 
+### データ構造
+データ構造に関しては[ここ](https://github.com/naohisas/KVS/wiki/Line%20Object)に説明がありますので参考にしてください。
+
+### サンプルコード
+実際にサンプルコードを示しながら、線分オブジェクトの構造を示します。Prac3ディレクトリの直下に「3.2」という名前のディレクトリを作成し、そこに移動してください。
+
+```
+$ mkdir 3.2
+$ cd 3.2
+```
+
+線分オブジェクトを作成し、そのデータを画面に表示するビューワプログラムを作成します。main.cppに以下の内容を記述してください。
+
+```c++
+#include <kvs/glut/Application>
+#include <kvs/glut/Screen>
+#include <kvs/LineObject>
+
+// 点の数
+const size_t N = 4;
+
+// 線分の数
+const size_t L = 6;
+
+// 座標値配列の定義
+kvs::Real32 CoordArray[ N * 3 ] = {
+    1.0, 0.0, 2.0,  // 点0の座標 (1.0, 0.0, 2.0)
+    2.0, 0.0, 2.0,  // 点1の座標 (2.0, 0.0, 2.0)
+    1.5, 0.8, 1.7,  // 点2の座標 (1.5, 0.8, 1.7)
+    1.5, 0.0, 1.1   // 点3の座標 (1.5, 0.0, 1.1)
+};
+
+// カラー値配列の定義
+kvs::UInt8 ColorArray[ N * 3 ] = {
+    255,   0,   0,  // 点0の色 赤(255,   0,   0)
+      0, 255,   0,  // 点1の色 緑(  0, 255,   0)
+      0,   0, 255,  // 点2の色 青(  0,   0, 255)
+    255, 255,   0   // 点3の色 黄(255, 255,   0)
+};
+
+// 接続情報配列の定義
+kvs::UInt32 ConnectionArray[ L * 2 ] = {
+    0, 1,  // 点0と点1を接続
+    1, 2,  // 点1と点2を接続
+    2, 0,  // 点2と点0を接続
+    3, 0,  // 点3と点0を接続
+    3, 1,  // 点3と点1を接続
+    3, 2   // 点3と点2を接続
+};
+
+// 線分オブジェクトを生成する関数
+kvs::LineObject* CreateLineObject()
+{
+    // KVSの配列クラス（kvs::ValueArray）にセットする。
+    kvs::ValueArray<kvs::Real32> coords( CoordArray, N * 3 );
+    kvs::ValueArray<kvs::UInt8> colors( ColorArray, N * 3 );
+    kvs::ValueArray<kvs::UInt32> connections( ConnectionArray, L * 2 );
+
+    // 線分オブジェクトを生成する。
+    kvs::LineObject* object = new kvs::LineObject();
+    object->setCoords( coords );
+    object->setColors( colors );
+    object->setConnections( connections );
+    object->setSize( 10 );
+    object->setLineType( kvs::LineObject::Segment );
+    object->setColorType( kvs::LineObject::VertexColor );
+
+    // 生成した線分オブジェクトのポインタを返す。
+    return object;
+}
+
+// メイン関数
+int main( int argc, char** argv )
+{
+    kvs::glut::Application app( argc, argv );
+
+    // 線分オブジェクトの生成
+    kvs::LineObject* object = CreateLineObject();
+
+    kvs::glut::Screen screen( &app );
+    screen.setTitle( "Line Object" );
+    screen.registerObject( object );
+    screen.show();
+
+    return app.run();
+}
+```
+
+保存が出来れば、以下の手順でコンパイルした後、プログラムを実行し表示される線分オブジェクトを確認してください。
+
+```
+$ kvsmake -G
+$ kvsmake
+$ ./3.2
+```
+
 ## 3.3 面オブジェクト
 面オブジェクト（ポリゴンオブジェクト）は、複数の稜線（エッジ）からなる平面上の多角形（ポリゴン）を組み合わせて表現されます。通常、ポリゴンオブジェクトを構成する多角形には、三角形や四角形が用いられます。
 
