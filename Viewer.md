@@ -19,5 +19,59 @@ $ cd 4.1
 
 まず、ソースコードファイルを作成します。以下の内容で「main.cpp」という名前のファイルを作成してください。
 
+```c++
+int main( int argc, char** argv )
+{
+    return 0;
+}
+```
+
+アプリケーションクラス（kvs::glut::Application）とスクリーンクラス（kvs::glut::Screen）を利用するために、main.cppの先頭に以下のコードを追加してください。
+
+```c++
+#include <kvs/glut/Application>
+#include <kvs/glut/Screen>
+```
+
+### アプリケーションクラスの定義
+まずは、アプリケーションクラス（kvs::glut::Application）を定義します。アプリケーションクラスは、プログラム中に一つしか定義することができません。main関数の最初に定義し、ビューワのメインループを発行するrunメソッドをプログラムの最後で実行します。
+
+```c++
+int main( int argc, char** argv )
+{
+    kvs::glut::Application app( argc, argv );
+    // do something
+    return app.run();
+}
+```
+
+### スクリーンクラスの定義
+次に、スクリーンクラス（kvs::glut::Screen）を定義します。アプリケーションクラス定義後に、スクリーンクラスを定義します。スクリーンクラスは複数定義することができます。定義した数だけウィンドウ（スクリーン）が開きます。スクリーンクラスは、コンストラクタの引数にアプリケーション変数のポインタを指定し、そのあとで、showメソッドを実行することで、ウィンドウを表示します。
+
+```c++
+kvs::glut::Screen screen( &app );
+screen.show();
+```
+
+main.cppを以下のように修正し、動作を確認します。
+
+```c++
+int main( int argc, char** argv )
+{
+    kvs::glut::Application app( argc, argv );
+
+    kvs::glut::Screen screen( &app );
+    screen.show();
+
+    return app.run();
+}
+```
+
+保存が出来れば、以下の手順でコンパイルした後、プログラムを実行し何も表示されない空のウィンドウが起動することを確認してください。
+
+$ kvsmake -G
+$ kvsmake
+$ ./4.1
+
 ### サンプルコード
 以下に、アプリケーションクラスとスクリーンクラスを使ったサンプルコードを示します。
