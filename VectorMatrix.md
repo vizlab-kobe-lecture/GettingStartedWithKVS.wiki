@@ -140,3 +140,32 @@ kvs::Vec2 a( 1.0f, 2.0f );
 kvs::Vec2 b( 3.0f, 4.0f );
 float d = a.dot( b ); // ベクトルaとベクトルbの内積をdに代入する。
 ```
+
+* 表示：print
+```c++
+kvs::Vec2 a( 1.0f, 2.0f );
+a.print(); // 「std::cout << a << std::endl;」と同じ。
+```
+
+### 3次元ベクトルクラスと4次元ベクトルクラス
+3次元ベクトルクラスと4次元ベクトルクラスも、基本的には、2次元ベクトルクラスと同じようにして利用することができます。利用時に必要なヘッダファイルは以下の通りです。
+
+```c++
+#include <kvs/Vector3>
+#include <kvs/Vector4>
+```
+
+両クラスともテンプレートクラスとして定義されていますが、2次元ベクトルクラスと同じルールで別名定義されています。例えば、float型の3次元ベクトルおよび4次元ベクトルは、以下のようにして定義して内容を確認することができます。
+
+```c++
+kvs::Vec3 a( 1.0f, 2.0f, 3.0f );
+std::cout << "a.x = " << a.x() << std::endl;
+std::cout << "a.y = " << a.y() << std::endl;
+std::cout << "a.z = " << a.z() << std::endl;
+
+kvs::Vec3 b( 4.0f, 5.0f, 6.0f, 7.0f );
+std::cout << "b.x = " << b.x() << std::endl;
+std::cout << "b.y = " << b.y() << std::endl;
+std::cout << "b.z = " << b.z() << std::endl;
+std::cout << "b.w = " << b.w() << std::endl;
+```
