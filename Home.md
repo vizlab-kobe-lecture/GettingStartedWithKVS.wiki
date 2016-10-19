@@ -14,6 +14,5 @@ $ cd Work
 1. [オブジェクト](Object)
 1. [ビューワ](Viewer)
 1. [画像データの可視化](ImageVis)
-1. [幾何データの可視化](GeometryVis)
 1. [ボリュームデータの可視化](VolumeVis)
 1. [その他](Misc)
