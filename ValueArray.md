@@ -75,10 +75,15 @@ int main()
 {
     size_t size = 3;
     kvs::ValueArray<float> a( size );
+    a[0] = 1.0f;
+    a[1] = 2.0f;
+    a[2] = 3.0f;
+
     for ( size_t i = 0; i < size; i++ )
     {
         std::cout << "a[" << i << "] = " << a[i] << std::endl;
     }
+
     return 0;
 }
 ```
@@ -165,4 +170,76 @@ int main()
 
 ```c++
 #include <kvs/AnyValueArray>
+```
+
+#### 定義
+任意型数値配列クラスを使って、型が不明なデータを格納するための変数を定義することができ、変数定義後に任意の型の配列データを設定することができます。
+
+```c++
+kvs::AnyValueArray a;
+```
+
+実際に数値データを設定する場合は、kvs::ValueArrayクラスを利用します。ここでは、要素数が3のfloat型の配列を使って任意型数値配列クラスを定義する例を示します。
+
+```c++
+kvs::ValueArray<float> a( 3 );
+a[0] = 1.0f;
+a[1] = 2.0f;
+a[2] = 3.0f;
+
+kvs::AnyValueArray b( a ); // shallow copy
+```
+
+型の異なる別の配列データを格納することも可能です。上のサンプルコードに以下のコードを追加します。
+
+```c++
+kvs::ValueArray<int> c( 3 );
+c[0] = 4;
+c[1] = 5;
+c[2] = 6;
+
+b = kvs::AnyValueArray( c ); // shallow copy
+```
+
+それでは、設定した配列データの内容をターミナルに表示するプログラムを作成し、動作を確認します。main.cppに以下の内容を記述してください。
+
+```c++
+#include <iostream>
+#include <kvs/ValueArray>
+#include <kvs/AnyValueArray>
+
+int main()
+{
+    size_t size = 3;
+    kvs::ValueArray<float> a( size );
+    a[0] = 1.0f;
+    a[1] = 2.0f;
+    a[2] = 3.0f;
+
+    for ( size_t i = 0; i < size; i++ )
+    {
+        std::cout << "a[" << i << "] = " << a[i] << std::endl;
+    }
+
+    kvs::AnyValueArray b( a ); // shallow copy
+
+    for ( size_t i = 0; i < size; i++ )
+    {
+        std::cout << "b[" << i << "] = " << b[i] << std::endl;
+    }
+
+    kvs::ValueArray<int> c( 3 );
+    c[0] = 4;
+    c[1] = 5;
+    c[2] = 6;
+
+    b = kvs::AnyValueArray( c ); // shallow copy
+
+    for ( size_t i = 0; i < size; i++ )
+    {
+        std::cout << "b[" << i << "] = " << b[i] << std::endl;
+    }
+
+    return 0;
+}
 ```
