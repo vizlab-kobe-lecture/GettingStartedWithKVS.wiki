@@ -57,6 +57,9 @@ screen.show();
 先のmain.cppを以下のように修正し、動作を確認します。
 
 ```c++
+#include <kvs/glut/Application>
+#include <kvs/glut/Screen>
+
 int main( int argc, char** argv )
 {
     kvs::glut::Application app( argc, argv );
@@ -85,12 +88,20 @@ $ mkdir 4.2
 $ cd 4.2
 ```
 
-以下の内容で「main.cpp」という名前のファイルを作成してください。
+以下の内容で「main.cpp」という名前のファイルを作成してください。4.1で作成したプログラムと同じですので、それをコピーして利用しても構いません。
 
 ```c++
+#include <kvs/glut/Application>
+#include <kvs/glut/Screen>
+
 int main( int argc, char** argv )
 {
-    return 0;
+    kvs::glut::Application app( argc, argv );
+
+    kvs::glut::Screen screen( &app );
+    screen.show();
+
+    return app.run();
 }
 ```
 
@@ -105,4 +116,10 @@ int main( int argc, char** argv )
 
 ```c++
 kvs::PolygonObject* object = new kvs::PolygonImporter( "~/Project/KVS.data/bunny.ply" );
+```
+
+作成したオブジェクトを、kvs::glut::ScreenクラスのregisterObjectメソッドを使ってスクリーンに登録します。
+
+```c++
+screen.registerObject( object );
 ```
