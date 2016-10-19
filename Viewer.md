@@ -244,3 +244,14 @@ $ kvsmake -G
 $ kvsmake
 $ ./4.3
 ```
+
+kvs::PolygonRendererクラスの代わりに、kvs::glsl::PolygonRendererクラスを使うとシェーダを使ったレンダリングが可能となります。例えば、以下のようにしてレンダラーを作成し、スクリーンに登録するとフォンシェーディングを使ったレンダリングができます。
+
+```c++
+float ka = 0.3f; // ambient coefficient
+float kd = 0.5f; // diffuse coefficient
+float ks = 0.8f; // specular coefficient
+float s = 100.0f; // shininess
+kvs::glsl::PolygonRenderer* rendere = new kvs::glsl::PolygonRenderer();
+renderer->setShader( kvs::Shader::Phong( ka, kd, ks, s ) );
+```
