@@ -9,11 +9,11 @@ $ cd Work
 
 以後、このWorkディレクトリで作業を行うことを想定して説明を進めます。
 
-* [演習1. ベクトル・行列](VectorMatrix)
-* [演習2. 配列データ](ValueArray)
-* [演習3. オブジェクト](Object)
-* [演習4. ビューワ](Viewer)
-* [演習5. 画像データの可視化](ImageVis)
-* [演習6. 幾何データの可視化](GeometryVis)
-* [演習7. ボリュームデータの可視化](VolumeVis)
-* [演習8. その他](Misc)
+1. [ベクトル・行列](VectorMatrix)
+1. [配列データ](ValueArray)
+1. [オブジェクト](Object)
+1. [ビューワ](Viewer)
+1. [画像データの可視化](ImageVis)
+1. [幾何データの可視化](GeometryVis)
+1. [ボリュームデータの可視化](VolumeVis)
+1. [その他](Misc)
