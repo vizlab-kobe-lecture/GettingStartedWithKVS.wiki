@@ -228,7 +228,7 @@ int main()
         std::cout << "b[" << i << "] = " << b[i] << std::endl;
     }
 
-    kvs::ValueArray<int> c( 3 );
+    kvs::ValueArray<int> c( size );
     c[0] = 4;
     c[1] = 5;
     c[2] = 6;
@@ -241,5 +241,58 @@ int main()
     }
 
     return 0;
+}
+```
+
+保存が出来れば、以下の手順でコンパイルした後、プログラムを実行しターミナルに表示される内容を確認してください。
+
+```
+$ kvsmake -G
+$ kvsmake
+$ ./2.2
+```
+
+#### メソッド
+ここでは、任意型数値配列クラスの主なメソッドの利用例を示します。ただし、以下の数値配列データvがすでに定義されているとする。
+```c++
+kvs::ValueArray<float> v( 3 );
+v[0] = 1.0f;
+v[1] = 2.0f;
+v[2] = 3.0f;
+```
+
+* 要素数：size
+```c++
+kvs::AnyValueArray a( v );
+size_t s = a.size(); // 3
+```
+
+* バイト数：byteSize
+```c++
+kvs::AnyValueArray a( v );
+size_t s = a.byteSize(); // = v.byteSize()
+```
+
+* 先頭ポインタ：data
+```c++
+kvs::AnyValueArray a( v );
+void* p = a.data();
+```
+
+* 型判定：typeID
+```c++
+kvs::AnyValueArray a( v );
+kvs::Type::TypeID type = a.typeID();
+switch ( type )
+{
+case kvs::Type::TypeInt8: { std::cout << "char" << std::endl; break; }
+case kvs::Type::TypeUInt8: { std::cout << "unsigned char" << std::endl; break; }
+case kvs::Type::TypeInt16: { std::cout << "short" << std::endl; break; }
+case kvs::Type::TypeUInt16: { std::cout << "unsigned short" << std::endl; break; }
+case kvs::Type::TypeInt32: { std::cout << "int" << std::endl; break; }
+case kvs::Type::TypeUInt32: { std::cout << "unsigned int" << std::endl; break; }
+case kvs::Type::TypeReal32: { std::cout << "float" << std::endl; break; }
+case kvs::Type::TypeReal64: { std::cout << "double" << std::endl; break; }
+default: { std::cout << "unknown" << std::endl; break; }
 }
 ```
