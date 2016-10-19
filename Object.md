@@ -1,7 +1,7 @@
 # 3. オブジェクト
 KVSでは、描画の対象となるデータのことをオブジェクトと呼んでいます。オブジェクトは、幾何オブジェクトとボリュームオブジェクトに分類されます。幾何オブジェクトは、さらに、点オブジェクト、線分オブジェクト、面オブジェクトに分類されます。ボリュームオブジェクトは、空間中に離散的に分布する数値データとして表現されるデータです。主に、数値シミュレーション計算の結果として出力され、その形状の複雑さに応じて、構造格子型ボリュームオブジェクトと非構造型ボリュームオブジェクトに分類されます。ここでは各オブジェクトの扱い方について例を示しながら説明します。
 
-まず、本演習問題用のディレクトリを作成します。Workディレクトリに移動し、その直下に「Prac2」という名前のディレクトリを作成した後、そこに移動してください。
+まず、本演習問題用のディレクトリを作成します。Workディレクトリに移動し、その直下に「Prac3」という名前のディレクトリを作成した後、そこに移動してください。
 
 ```
 $ cd ~/Work
@@ -393,3 +393,114 @@ $ ./3.4
 
 ## 3.5 非構造格子型ボリュームオブジェクト
 非構造格子型ボリュームオブジェクトは、隣接する格子間の関係が規則的でなく、明示的な節点番号リストおよび節点の座標データの両方を持つ必要があります。多くの場合、節点番号のリストを使って格子を表現します。3次元空間を構成する格子の形状は任意であるため、対象となる3次元空間を格子分割する上での自由度が高い点が長所です。その代わり、格子形状の種類が多いという点で、構造格子型ボリュームオブジェクトよりも、格子内部の任意点における数値データ値の補間計算に時間がかかるという点が短所となります。
+
+### データ構造
+データ構造に関しては[ここ](https://github.com/naohisas/KVS/wiki/Unstructured%20Volume%20Object)に説明がありますので参考にしてください。
+
+### サンプルコード
+実際にサンプルコードを示しながら、非構造格子型ボリュームオブジェクトの構造を示します。Prac3ディレクトリの直下に「3.5」という名前のディレクトリを作成し、そこに移動してください。
+
+```
+$ mkdir 3.5
+$ cd 3.5
+```
+
+非構造格子型ボリュームオブジェクトを作成し、そのデータを画面に表示するビューワプログラムを作成します。main.cppに以下の内容を記述してください。
+
+```c++
+#include <kvs/glut/Application>
+#include <kvs/glut/Screen>
+#include <kvs/UnstructuredVolumeObject>
+#include <kvs/ExternalFaces>
+
+// 節点数と要素数
+const size_t nnodes = 7;
+const size_t ncells = 5;
+
+// 数値データのベクトル長
+const size_t veclen = 1;
+
+// 座標値配列の定義
+kvs::Real32 CoordArray[ nnodes * 3 ] = {
+    0.0,  7.0,  7.0,  // 点0の座標
+    5.0, 14.0,  7.0,  // 点1の座標
+    9.0,  7.0,  7.0,  // 点2の座標
+    4.0,  9.0, 14.0,  // 点3の座標
+    4.0,  9.0,  0.0,  // 点4の座標
+    5.0,  4.0,  4.0,  // 点5の座標
+    4.0,  0.0,  9.0   // 点6の座標
+};
+
+// 数値データ
+kvs::Real32 ValueArray[ nnodes * veclen ] = {
+    0.8, // 点0の数値データ
+    0.3, // 点1の数値データ
+    0.4, // 点2の数値データ
+    0.4, // 点3の数値データ
+    0.2, // 点4の数値データ
+    0.5, // 点5の数値データ
+    0.3  // 点6の数値データ
+};
+
+// 接続情報配列の定義
+kvs::UInt32 ConnectionArray[ ncells * 4 ] = {
+    0, 1, 2, 3, // 点0, 1, 2, 3を接続（四面体0）
+    0, 1, 2, 4, // 点0, 1, 2, 4を接続（四面体1）
+    0, 2, 4, 5, // 点0, 2, 4, 5を接続（四面体2）
+    0, 2, 5, 6, // 点0, 2, 5, 6を接続（四面体3）
+    0, 2, 3, 6  // 点0, 2, 3, 6を接続（四面体4）
+};
+
+// 非構造格子型ボリュームオブジェクト（四面体１次要素）を生成する関数
+kvs::UnstructuredVolumeObject* CreateUnstructuredVolumeObject()
+{
+    // KVSの配列クラス（kvs::ValueArray）および動的型配列クラス（kvs::AnyValueArray）にセットする。
+    kvs::ValueArray<kvs::Real32> coords( CoordArray, sizeof( CoordArray ) / sizeof( kvs::Real32)  );
+    kvs::ValueArray<kvs::UInt32> connections( ConnectionArray, sizeof( ConnectionArray ) / sizeof( kvs::UInt32) );
+    kvs::ValueArray<kvs::Real32> values( ValueArray, sizeof( ValueArray ) / sizeof( kvs::Real32) );
+
+    // 非構造格子型ボリュームオブジェクトを生成する。
+    kvs::UnstructuredVolumeObject* object = new kvs::UnstructuredVolumeObject();
+    object->setCellType( kvs::UnstructuredVolumeObject::Tetrahedra );
+    object->setVeclen( veclen );
+    object->setNumberOfNodes( nnodes );
+    object->setNumberOfCells( ncells );
+    object->setCoords( coords );
+    object->setConnections( connections );
+    object->setValues( values );
+
+    return object;
+}
+
+// メイン関数
+int main( int argc, char** argv )
+{
+    kvs::glut::Application app( argc, argv );
+
+    // 非構造格子型ボリュームオブジェクト（四面体１次要素）の生成
+    kvs::UnstructuredVolumeObject* volume = CreateUnstructuredVolumeObject();
+
+    // 境界面ポリゴンの抽出
+    // ※ボリュームデータをいったんポリゴンデータに変換する。
+    kvs::PolygonObject* object = new kvs::ExternalFaces( volume );
+
+    // ボリュームデータの削除
+    // ※ポリゴンデータに変換したため元データを削除する。
+    delete volume;
+
+    kvs::glut::Screen screen( &app );
+    screen.setTitle( "Unstructured Volume Object" );
+    screen.registerObject( object );
+    screen.show();
+
+    return app.run();
+}
+```
+
+保存が出来れば、以下の手順でコンパイルした後、プログラムを実行し表示される非構造格子型ボリュームオブジェクトを確認してください。
+
+```
+$ kvsmake -G
+$ kvsmake
+$ ./3.5
+```
