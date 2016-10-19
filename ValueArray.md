@@ -130,8 +130,8 @@ a[2] = 3.0f;
 kvs::ValueArray<float> b = a; // shallow copy
 std::cout << "b[0] = " << b[0] << std::endl; // 1.0
 
-b[0] = 0.0f;
-std::cout << "a[0] = " << a[0] << std::endl; // ???
+a[0] = 0.0f;
+std::cout << "b[0] = " << b[0] << std::endl; // ???
 ```
 
 * 深いコピー（deep copy）
@@ -144,8 +144,8 @@ a[2] = 3.0f;
 kvs::ValueArray<float> b = a.clone(); // deep copy
 std::cout << "b[0] = " << b[0] << std::endl; // 1.0
 
-b[0] = 0.0f;
-std::cout << "a[0] = " << a[0] << std::endl; // ???
+a[0] = 0.0f;
+std::cout << "b[0] = " << b[0] << std::endl; // ???
 ```
 
 ## 2.2 任意型数値配列クラス
@@ -314,4 +314,37 @@ for ( size_t i = 0; i < a.size(); i++ )
 {
     std::cout << "a[" << i << "] = " << a.at<int>(i) << std::endl; // i番目の要素がintにキャストされて返される。
 }
+```
+
+#### データのコピー
+任意型数値配列クラスも浅いコピーと深いコピーが可能であり、その方法はkvs::ValueArrayと同じです。以下に例を示します。
+
+* 浅いコピー（shallow copy）
+```c++
+kvs::ValueArray<float> a( 3 );
+a[0] = 1.0f;
+a[1] = 2.0f;
+a[2] = 3.0f;
+kvs::AnyValueArray b( a ); // shallow copy
+
+kvs::AnyValueArray c = b; // shallow copy
+std::cout << "c[0] = " << c[0] << std::endl; // 1.0
+
+a[0] = 0.0f;
+std::cout << "c[0] = " << c[0] << std::endl; // ???
+```
+
+* 深いコピー（deep copy）
+```c++
+kvs::ValueArray<float> a( 3 );
+a[0] = 1.0f;
+a[1] = 2.0f;
+a[2] = 3.0f;
+kvs::AnyValueArray b( a ); // shallow copy
+
+kvs::AnyValueArray c = b.clone(); // deep copy
+std::cout << "c[0] = " << c[0] << std::endl; // 1.0
+
+a[0] = 0.0f;
+std::cout << "c[0] = " << c[0] << std::endl; // ???
 ```
