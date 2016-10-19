@@ -197,14 +197,14 @@ $ ./3.2
 データ構造に関しては[ここ](https://github.com/naohisas/KVS/wiki/Polygon%20Object)に説明がありますので参考にしてください。
 
 ### サンプルコード
-実際にサンプルコードを示しながら、線分オブジェクトの構造を示します。Prac3ディレクトリの直下に「3.3」という名前のディレクトリを作成し、そこに移動してください。
+実際にサンプルコードを示しながら、面オブジェクトの構造を示します。Prac3ディレクトリの直下に「3.3」という名前のディレクトリを作成し、そこに移動してください。
 
 ```
 $ mkdir 3.3
 $ cd 3.3
 ```
 
-線分オブジェクトを作成し、そのデータを画面に表示するビューワプログラムを作成します。main.cppに以下の内容を記述してください。
+面オブジェクトを作成し、そのデータを画面に表示するビューワプログラムを作成します。main.cppに以下の内容を記述してください。
 
 ```c++
 #include <kvs/glut/Application>
@@ -299,6 +299,97 @@ $ ./3.3
 
 ## 3.4 構造格子型ボリュームオブジェクト
 構造格子型ボリュームオブジェクトは、各辺が座標軸に平行な直方体またはそれを歪ませた形状として表現されます。また、隣接する格子間において、境界面を除く内部の節点を共有する格子の数は8であり、格子の稜線（エッジ）を共有する格子の数は4となります。
+
+### データ構造
+データ構造に関しては[ここ](https://github.com/naohisas/KVS/wiki/Structured%20Volume%20Object)に説明がありますので参考にしてください。
+
+### サンプルコード
+実際にサンプルコードを示しながら、構造格子型ボリュームオブジェクトの構造を示します。Prac3ディレクトリの直下に「3.4」という名前のディレクトリを作成し、そこに移動してください。
+
+```
+$ mkdir 3.4
+$ cd 3.4
+```
+
+構造格子型ボリュームオブジェクトを作成し、そのデータを画面に表示するビューワプログラムを作成します。main.cppに以下の内容を記述してください。
+
+```c++
+#include <kvs/glut/Application>
+#include <kvs/glut/Screen>
+#include <kvs/StructuredVolumeObject>
+#include <kvs/ExternalFaces>
+
+// 格子の解像度
+const size_t dimx = 3;
+const size_t dimy = 3;
+const size_t dimz = 3;
+
+// 数値データのベクトル長
+const size_t veclen = 1;
+
+// 数値データ
+kvs::UInt8 ValueArray[ dimx * dimy * dimz * veclen ] = {
+     0,  10,   0,
+    50, 255, 200,
+     0, 100,   0,
+
+    50,   0, 150,
+     0,   0,   0,
+   150,   0,  50,
+
+     0, 255, 0,
+    50,  10, 50,
+     0, 255, 0
+};
+
+// 構造格子型ボリュームオブジェクト（均一格子）を生成する関数
+kvs::StructuredVolumeObject* CreateStructuredVolumeObject()
+{
+    // KVSの動的型配列クラス（kvs::AnyValueArray）にセットする。
+    kvs::ValueArray<kvs::UInt8> values( ValueArray, sizeof( ValueArray ) );
+
+    // 構造格子型ボリュームオブジェクトを生成する。
+    kvs::StructuredVolumeObject* object = new kvs::StructuredVolumeObject();
+    object->setGridType( kvs::StructuredVolumeObject::Uniform );
+    object->setVeclen( veclen );
+    object->setResolution( kvs::Vector3ui( dimx, dimy, dimz ) );
+    object->setValues( kvs::AnyValueArray( values ) );
+
+    return object;
+}
+
+// メイン関数
+int main( int argc, char** argv )
+{
+    kvs::glut::Application app( argc, argv );
+
+    // 構造格子型ボリュームオブジェクト（均一格子）の生成
+    kvs::StructuredVolumeObject* volume = CreateStructuredVolumeObject();
+
+    // 境界面ポリゴンの抽出
+    // ※ボリュームデータをいったんポリゴンデータに変換する。
+    kvs::PolygonObject* object = new kvs::ExternalFaces( volume );
+
+    // ボリュームデータの削除
+    // ※ポリゴンデータに変換したため元データを削除する。
+    delete volume;
+
+    kvs::glut::Screen screen( &app );
+    screen.setTitle( "Structured Volume Object" );
+    screen.registerObject( object );
+    screen.show();
+
+    return app.run();
+}
+``
+
+保存が出来れば、以下の手順でコンパイルした後、プログラムを実行し表示される構造格子型ボリュームオブジェクトを確認してください。
+
+```
+$ kvsmake -G
+$ kvsmake
+$ ./3.4
+```
 
 ## 3.5 非構造格子型ボリュームオブジェクト
 非構造格子型ボリュームオブジェクトは、隣接する格子間の関係が規則的でなく、明示的な節点番号リストおよび節点の座標データの両方を持つ必要があります。多くの場合、節点番号のリストを使って格子を表現します。3次元空間を構成する格子の形状は任意であるため、対象となる3次元空間を格子分割する上での自由度が高い点が長所です。その代わり、格子形状の種類が多いという点で、構造格子型ボリュームオブジェクトよりも、格子内部の任意点における数値データ値の補間計算に時間がかかるという点が短所となります。
