@@ -1,4 +1,4 @@
-### [KVS入門](Home)
+### [KVSプログラミング](Home)
 1. [ベクトル・行列](VectorMatrix)
 1. [配列データ](ValueArray)
 1. [オブジェクト](Object)
