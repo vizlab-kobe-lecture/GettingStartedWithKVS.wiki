@@ -155,3 +155,92 @@ $ ./4.2
 ```
 
 表示されているオブジェクトはマウスで操作することが可能です。画面上で、マウスの左ボタンをドラッグすると回転、コントロールキーを押しながらドラッグすると平行移動、シフトキーを押しながらドラッグすると拡大・縮小することができます。これらの機能は、あらかじめスクリーンクラス内に実装されているため、利用者が改めて実装する必要はありません。
+
+## 4.3 レンダラーの指定
+可視化対象となるオブジェクトに対して、レンダラーを指定することで、描画に関するパラメータを設定することができます。Prac4ディレクトリの直下に「4.3」という名前のディレクトリを作成し、そこに移動してください。
+
+```
+$ cd ~/Work/Prac4
+$ mkdir 4.3
+$ cd 4.3
+```
+
+以下の内容で「main.cpp」という名前のファイルを作成してください。4.2で作成したプログラムと同じですので、それをコピーして利用しても構いません。
+
+```c++
+#include <kvs/glut/Application>
+#include <kvs/glut/Screen>
+#include <kvs/PolygonObject>
+#include <kvs/PolygonImporter>
+
+int main( int argc, char** argv )
+{
+    kvs::glut::Application app( argc, argv );
+
+    kvs::glut::Screen screen( &app );
+    screen.show();
+
+    kvs::PolygonObject* object = new kvs::PolygonImporter( "~/Project/KVS.data/bunny.ply" );
+    screen.registerObject( object );
+
+    return app.run();
+}
+```
+
+ここでは、ポリゴンオブジェクト向けの標準レンダラーであるkvs::PolygonRendererクラスを利用します。以下のようにヘッダファイルを追加してください。
+
+```c++
+#include <kvs/PolygonRenderer>
+```
+
+次に、kvs::PolygonRendererクラスを定義します。同時に、このクラスが持ついくつかのメソッドを使ってレンダリング時のオプションを指定します。
+
+```c++
+kvs::PolygonRenderer* renderer = new kvs::PolygonRenderer();
+renderer->disableShading(); // シェーディングを無効にする。
+renderer->enableAntiAliasing(); // アンチエイリアシングを有効にする。
+renderer->enableTwoSideLighting(); // 両面ライティングを有効にする。
+```
+
+最後に、作成したレンダラーを対応するオブジェクトと一緒にスクリーンに登録します。
+
+```c++
+screen.registerObject( object, renderer );
+```
+
+main.cppを以下のように修正し、動作を確認します。
+
+```c++
+#include <kvs/glut/Application>
+#include <kvs/glut/Screen>
+#include <kvs/PolygonObject>
+#include <kvs/PolygonImporter>
+#include <kvs/PolygonRenderer>
+
+int main( int argc, char** argv )
+{
+    kvs::glut::Application app( argc, argv );
+
+    kvs::glut::Screen screen( &app );
+    screen.show();
+
+    kvs::PolygonObject* object = new kvs::PolygonImporter( "~/Project/KVS.data/bunny.ply" );
+
+    kvs::PolygonRenderer* renderer = new kvs::PolygonRenderer();
+    renderer->disableShading(); // シェーディングを無効にする。
+    renderer->enableAntiAliasing(); // アンチエイリアシングを有効にする。
+    renderer->enableTwoSideLighting(); // 両面ライティングを有効にする。
+
+    screen.registerObject( object, renderer );
+
+    return app.run();
+}
+```
+
+保存が出来れば、以下の手順でコンパイルした後、プログラムを実行しサンプルデータbunnyの表示の変化を確認してください。
+
+```
+$ kvsmake -G
+$ kvsmake
+$ ./4.3
+```
