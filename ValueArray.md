@@ -55,7 +55,7 @@ float v[3] = { 1.0f, 2,0f, 3.0f };
 kvs::ValueArray<float> a( v, 3 );
 ```
 
-その他、C++の標準テンプレートライブラリに含まれるstd::vectorクラスを使って、数値データ（初期値）を設定することも可能です。以下のように、コンストラクタにstd::vector変数のみを指定します。
+その他、C++の標準テンプレートライブラリに含まれるstd::vectorクラスを使って、数値データ（初期値）を設定することも可能です。以下のように、コンストラクタにstd::vector変数のみを指定します。ただし、std::vectorクラスを利用するためには、ヘッダファイル <vector> をインクルードする必要があります（```#include <vector>```）。
 
 ```c++
 std::vector<float> v;
@@ -63,6 +63,32 @@ v.push_back( 1.0f );
 v.push_back( 2.0f );
 v.push_back( 3.0f );
 kvs::ValueArray<float> a( v );
+```
+
+それでは、設定した2次元ベクトルの内容をターミナルに表示するプログラムを作成し、動作を確認します。main.cppに以下の内容を記述してください。
+
+```c++
+#include <iostream>
+#include <kvs/ValueArray>
+
+int main()
+{
+    size_t size = 3;
+    kvs::ValueArray<float> a( size );
+    for ( size_t i = 0; i < size; i++ )
+    {
+        std::cout << "a[" << i << "] = " << a[i] << std::endl;
+    }
+    return 0;
+}
+```
+
+保存が出来れば、以下の手順でコンパイルした後、プログラムを実行しターミナルに表示される内容を確認してください。
+
+```
+$ kvsmake -G
+$ kvsmake
+$ ./2.1
 ```
 
 #### メソッド
