@@ -18,7 +18,7 @@ $ mkdir 5.1
 $ cd 5.1
 ```
 
-以下の内容で「main.cpp」という名前のファイルを作成してください。ファイルの先頭には、画像データを扱うためのクラス（kvs::ColorImage）のヘッダファイルをインクルードしてください。
+以下の内容で「main.cpp」という名前のファイルを作成してください。ファイルの先頭には、画像データを扱うためのクラスのヘッダファイル（```<kvs/ColorImage>```）をインクルードしておいてください。
 
 ```c++
 #include <kvs/ColorImage>
@@ -27,4 +27,27 @@ int main( int argc, char** argv )
 {
     return 0;
 }
+```
+
+### 画像データの作成
+まず、画像データを扱うためのクラス（kvs::ColorImage）を定義します。作成する画像のサイズは、512x512とします。
+
+```c++
+size_t width = 512;
+size_t height = 512;
+kvs::ColorImage image( width, height );
+```
+
+作成した画像データの各画素に色を割り当てます。色は、kvs::RGBColorクラスを使って指定することができます。kvs::RGBColorクラスは、赤（R）、緑（G）、青（B）の3つの成分から構成され、各成分は8ビットの符号なし整数値で表現されます。つまり、赤成分は0〜255までの256階調の整数値で表現されます。以下にいくつかの例を示します。
+
+```c++
+kvs::RGBColor black( 0, 0, 0 );
+kvs::RGBColor white( 255, 255, 255 );
+kvs::RGBColor gray( 128, 128, 128 );
+kvs::RGBColor red( 255, 0, 0 );
+kvs::RGBColor green( 0, 255, 0 );
+kvs::RGBColor blue( 0, 0, 255 );
+kvs::RGBColor yellow( 255, 255, 0 );
+kvs::RGBColor cyan( 0, 255, 255 );
+kvs::RGBColor magenta( 255, 0, 255 );
 ```
