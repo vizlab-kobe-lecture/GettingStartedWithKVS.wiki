@@ -23,7 +23,7 @@ $ cd 5.1
 ```c++
 #include <kvs/ColorImage>
 
-int main( int argc, char** argv )
+int main()
 {
     return 0;
 }
@@ -63,4 +63,60 @@ for ( size_t j = 0; j < height; i++ )
         image.setPixel( i, j, blue );
     }
 }
+```
+
+すべての画素値を設定した画像をファイルに出力し、その内容を確認します。先のmain.cppを以下のように修正し、保存してください。
+
+```c++
+#include <kvs/ColorImage>
+
+int main()
+{
+    size_t width = 512;
+    size_t height = 512;
+    kvs::ColorImage image( width, height );
+
+    kvs::RGBColor blue( 0, 0, 255 );
+    for ( size_t j = 0; j < height; i++ )
+    {
+        for ( size_t i = 0; i < width; i++ )
+        {
+            image.setPixel( i, j, blue );
+        }
+    }
+
+    image.write( "blue.bmp" );
+
+    return 0;
+}
+```
+
+保存が出来れば、以下の手順でコンパイルした後、出力された画像（blue.bmp）を開いて確認してください。Macであればターミナルからopenコマンドを使って画像を表示することができます。
+
+```
+$ kvsmake -G
+$ kvsmake
+$ ./5.1
+$ open blue.bmp
+```
+
+続いて、可視化アプリケーションなどでよく利用されるレインボーカラーマップ画像を作成します。レインボーカラーマップの作成方法には、様々なものがありますが、ここでは、HSV色空間を利用して作成します。HSV色空間とは、色相(H)、彩度(S)、明度(V)の3つの成分で表現される色空間のことです。色相は色の種類を表し、0〜360°の範囲で表現されます。そして、彩度は色の鮮やかさ、明度は色の明るさを表し、それぞれ、0〜100%の範囲で表現されます。KVSでは、HSV色空間を表すためのクラスを提供しています。以下では、その利用例を示します。
+
+```c++
+float h = 1.0f; // 0〜1に正規化された値を指定
+float s = 1.0f; // 0〜1に正規化された値を指定
+float v = 1.0f; // 0〜1に正規化された値を指定
+kvs::HSVColor color( h, s, v );
+```
+
+また、以下のように、kvs::HSVColorクラスとkvs::RGBColorクラスを使って、相互に色空間を変換することができます。
+
+```c++
+kvs::HSVColor hsv( 1.0f, 1.0f, 1.0f );
+kvs::RGBColor rgb( hsv );
+```
+
+```c++
+kvs::RGBColor rgb( 255, 255, 255 );
+kvs::HSVColor hsv( rgb );
 ```
