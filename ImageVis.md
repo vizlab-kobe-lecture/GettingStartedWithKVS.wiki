@@ -30,6 +30,7 @@ int main()
 ```
 
 ### 画像データの作成
+
 まず、画像データを扱うためのクラス（kvs::ColorImage）を定義します。作成する画像のサイズは、512x512とします。
 
 ```c++
@@ -151,6 +152,41 @@ int main()
 
     image.write( "rainbow.bmp" );
 
+    return 0;
+}
+```
+
+### 画像データの読み込み
+KVSが対応するフォーマットで記述された画像データの場合は、kvs::ColorImageクラスを使って簡単に読み込むことができます。以下では、先ほど出力した画像(rainbow.bmp)を読み込む例を示します。
+
+```c++
+kvs::ColorImage image( "rainbow.bmp" );
+```
+
+または
+
+```c++
+kvs::ColorImage image;
+bool stat = image.read( "rainbow.bmp" );
+if ( !stat ) { std::cout << "failure" << std::endl; }
+```
+
+## 5.2 画像データの表示
+KVSが対応するフォーマットで記述された画像データを直接読み込むについて説明します。Ex5ディレクトリの直下に「5.2」という名前のディレクトリを作成し、そこに移動してください。
+
+```
+$ cd ~/Work/Ex5
+$ mkdir 5.2
+$ cd 5.2
+```
+
+以下の内容で「main.cpp」という名前のファイルを作成してください。ファイルの先頭には、画像データを扱うためのクラスのヘッダファイル（```<kvs/ColorImage>```）をインクルードしておいてください。
+
+```c++
+#include <kvs/ColorImage>
+
+int main()
+{
     return 0;
 }
 ```
