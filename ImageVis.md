@@ -156,6 +156,12 @@ int main()
 }
 ```
 
+```
+$ kvsmake -G
+$ kvsmake
+$ ./5.1
+```
+
 ### 画像データの読み込み
 KVSが対応するフォーマットで記述された画像データの場合は、kvs::ColorImageクラスを使って簡単に読み込むことができます。以下では、先ほど出力した画像(rainbow.bmp)を読み込む例を示します。
 
@@ -172,7 +178,7 @@ if ( !stat ) { std::cout << "failure" << std::endl; }
 ```
 
 ## 5.2 画像データの表示
-KVSが対応するフォーマットで記述された画像データを直接読み込むについて説明します。Ex5ディレクトリの直下に「5.2」という名前のディレクトリを作成し、そこに移動してください。
+KVSを使って作成したまたは読み込んだ画像データを表示する方法について説明します。Ex5ディレクトリの直下に「5.2」という名前のディレクトリを作成し、そこに移動してください。
 
 ```
 $ cd ~/Work/Ex5
@@ -180,13 +186,75 @@ $ mkdir 5.2
 $ cd 5.2
 ```
 
-以下の内容で「main.cpp」という名前のファイルを作成してください。ファイルの先頭には、画像データを扱うためのクラスのヘッダファイル（```<kvs/ColorImage>```）をインクルードしておいてください。
+以下の内容で「main.cpp」という名前のファイルを作成してください。
 
 ```c++
-#include <kvs/ColorImage>
-
 int main()
 {
     return 0;
 }
+```
+
+### 画像オブジェクト
+KVSを使って画像データを表示するためには、対象となるデータを画像オブジェクト（kvs::ImageObject）に変換する必要があります。ここでは、先ほどの扱ったkvs::ColorImageからkvs::ImageObjectへ変換する方法を説明します。まず、kvs::ImageObjectを使うためのヘッダファイルをインクルードします。
+
+```c++
+#include <kvs/ImageObject>
+```
+
+先ほど出力した画像データ（rainbow.bmp）を読み込み、kvs::ImageObjectへ変換する例を以下に示します。ただし、ここでは5.1でrainbow.bmpが出力されていることを前提としています。
+
+```c++
+kvs::ColorImage image( "../5.1/rainbow.bmp" );
+kvs::ImageObject* object = new kvs::ImageObject( image.width(), image.height(), image.pixels() );
+```
+
+上の```image.pixels()```は、kvs::ColorImageクラスで読み込んだ画像の画素値配列データ（kvs::ValueArray<unsigned char>）を表しています。この配列データは、すべての画素値がR,G,B,R,G,B,R,G,B,...という順で連続して並んだ1次元配列データです。
+
+KVSでは、画像オブジェクト読み込みクラス（kvs::ImageImporter）を使って、kvs::ColorImageを使わずに、直接画像オブジェクトを生成することができます。対応するヘッダファイルをインクルードし、以下のようにして画像データを読み込むことも可能です。
+
+```c++
+#include <kvs/ImageImporter>
+```
+
+```c++
+kvs::ImageObject* object = new kvs::ImageImporter( "rainbow.bmp" );
+```
+
+### 画像レンダラー
+KVSでは、画像オブジェクト（kvs::ImageObject）は、画像レンダラー(kvs::ImageRenderer)を使って表示されます。対応するヘッダファイルをインクルードします。
+
+```c++
+#include <kvs/ImageRenderer>
+```
+
+画像表示プログラムの作成には、前の章で説明したkvs::glut::Applicationクラスとkvs::glut::Screenクラスを利用します。main.cppを以下のように修正してください。
+
+```c++
+#include <kvs/glut/Application>
+#include <kvs/glut/Screen>
+#include <kvs/ImageObject>
+#include <kvs/ImageRenderer>
+#include <kvs/ImageImporter>
+
+int main( int argc, char** argv )
+{
+    kvs::glut::Application app( argc, argv );
+    kvs::glut::Screen screen( &app );
+    screen.show();
+
+    kvs::ImageObject* object = new kvs::ImageImporter( "../5.1/rainbow.bmp" );
+    kvs::ImageRenderer* renderer = new kvs::ImageRenderer();
+    screen.registerObject( object, renderer );
+
+    return app.run();
+}
+```
+
+保存が出来れば、以下の手順でコンパイルした後、プログラムを実行し レンボーカラーマップ画像が表示されることを確認してください。
+
+```
+$ kvsmake -G
+$ kvsmake
+$ ./5.2
 ```
