@@ -51,3 +51,16 @@ kvs::RGBColor yellow( 255, 255, 0 );
 kvs::RGBColor cyan( 0, 255, 255 );
 kvs::RGBColor magenta( 255, 0, 255 );
 ```
+
+では、実際に画像データに対して色を割り当てます。kvs::ColorImageクラスでは、指定される画素(i,j)に対して色を割り当てるためのメソッド（setPixel）が定義されています。以下では、すべての画素に対して、青色を割り当てる例を示します。
+
+```c++
+kvs::RGBColor blue( 0, 0, 255 );
+for ( size_t j = 0; j < height; i++ )
+{
+    for ( size_t i = 0; i < width; i++ )
+    {
+        image.setPixel( i, j, blue );
+    }
+}
+```
