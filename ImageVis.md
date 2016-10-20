@@ -69,6 +69,7 @@ for ( size_t j = 0; j < height; i++ )
 
 ```c++
 #include <kvs/ColorImage>
+#include <kvs/RGBColor>
 
 int main()
 {
@@ -119,4 +120,37 @@ kvs::RGBColor rgb( hsv );
 ```c++
 kvs::RGBColor rgb( 255, 255, 255 );
 kvs::HSVColor hsv( rgb );
+```
+
+さて、レインボーカラーマップ画像を作成します。HSV色空間で、彩度と明度を100%に固定して、色相を240°から0°に逆回転して得られるRGB値を並べると、青から緑そして赤へ変化するレインボーカラーマップ画像を作成することができます。ここでは、作成する画像の左端から右端にかけて、青から赤に変化する画像を作成します。先に作成したmain.cppを以下のように修正して、ソースコードを再コンパイルしてプログラムを実行してください。そして、出力される画像（rainbow.bmp）を確認してください。
+
+```c++
+#include <kvs/ColorImage>
+#include <kvs/RGBColor>
+#include <kvs/HSVColor>
+
+int main()
+{
+    size_t width = 512;
+    size_t height = 512;
+    kvs::ColorImage image( width, height );
+
+    float min_hue = 0.0f;
+    float max_hue = 240.0f;
+    float increment = ( max_hue - min_hue ) / ( width - 1 );
+    for ( size_t j = 0; j < height; i++ )
+    {
+        for ( size_t i = 0; i < width; i++ )
+        {
+            float h = ( max_hue - increment * i ) / 360.0f;
+            kvs::HSVColor hsv( h, 1.0f, 1.0f );
+            kvs::RGBColor rgb( hsv );
+            image.setPixel( i, j, rgb );
+        }
+    }
+
+    image.write( "rainbow.bmp" );
+
+    return 0;
+}
 ```
