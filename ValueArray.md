@@ -328,10 +328,10 @@ a[2] = 3.0f;
 kvs::AnyValueArray b( a ); // shallow copy
 
 kvs::AnyValueArray c = b; // shallow copy
-std::cout << "c[0] = " << c[0] << std::endl; // 1.0
+std::cout << "c[0] = " << c.at<float>(0) << std::endl; // 1.0
 
 a[0] = 0.0f;
-std::cout << "c[0] = " << c[0] << std::endl; // ???
+std::cout << "c[0] = " << c.at<float>(0) << std::endl; // ???
 ```
 
 * 深いコピー（deep copy）
@@ -343,8 +343,8 @@ a[2] = 3.0f;
 kvs::AnyValueArray b( a ); // shallow copy
 
 kvs::AnyValueArray c = b.clone(); // deep copy
-std::cout << "c[0] = " << c[0] << std::endl; // 1.0
+std::cout << "c[0] = " << c.at<float>(0) << std::endl; // 1.0
 
 a[0] = 0.0f;
-std::cout << "c[0] = " << c[0] << std::endl; // ???
+std::cout << "c[0] = " << c.at<float>(0) << std::endl; // ???
 ```
