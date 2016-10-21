@@ -225,7 +225,7 @@ int main()
 
     for ( size_t i = 0; i < size; i++ )
     {
-        std::cout << "b[" << i << "] = " << b[i] << std::endl;
+        std::cout << "b[" << i << "] = " << b.at<float>(i) << std::endl;
     }
 
     kvs::ValueArray<int> c( size );
@@ -237,7 +237,7 @@ int main()
 
     for ( size_t i = 0; i < size; i++ )
     {
-        std::cout << "b[" << i << "] = " << b[i] << std::endl;
+        std::cout << "b[" << i << "] = " << b.at<float>(i) << std::endl;
     }
 
     return 0;
