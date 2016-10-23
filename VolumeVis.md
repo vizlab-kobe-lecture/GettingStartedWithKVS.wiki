@@ -187,6 +187,8 @@ int main( int argc, char** argv )
     const kvs::TransferFunction t( 256 );
     kvs::PolygonObject* object = new kvs::Isosurface( volume, i, n, d, t );
 
+    screen.registerObject( object );
+
     return app.run();
 }
 ```
@@ -198,3 +200,5 @@ $ kvsmake -G
 $ kvsmake
 $ ./6.1 ~/Project/KVS.data/lobster.fld
 ```
+
+## 6.2 レイキャスティングレンダリング
