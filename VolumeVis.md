@@ -370,3 +370,31 @@ int main( int argc, char** argv )
     return app.run();
 }
 ```
+
+### シェーディング
+両レンダラーともシェーディング手法およびそのパラメータを変更することができます。4.3でkvs::glsl::PolygonRendererに設定した時と同様の方法で設定することができます。以下に例を示します。
+
+#### Lambertian shading
+```c++
+float ka = 0.4f;
+float kd = 0.6f;
+renderer->setShader( kvs::Shader::Lambert( ka, kd ) );
+```
+
+#### Phong shading
+```c++
+float ka = 0.3f;
+float kd = 0.5f;
+float ks = 0.8f;
+float s = 100.0f;
+renderer->setShader( kvs::Shader::Phong( ka, kd, ks, s ) );
+```
+
+#### Blinn-Phong shading
+```c++
+float ka = 0.3f;
+float kd = 0.5f;
+float ks = 0.8f;
+float s = 100.0f;
+renderer->setShader( kvs::Shader::Phong( ka, kd, ks, s ) );
+```
