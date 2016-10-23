@@ -201,4 +201,34 @@ $ kvsmake
 $ ./6.1 ~/Project/KVS.data/lobster.fld
 ```
 
-## 6.2 レイキャスティングレンダリング
+## 6.2 ボリュームレンダリング
+ボリュームデータを直接可視化するプログラムを作成します。Ex6ディレクトリの直下に「6.2」という名前のディレクトリを作成し、そこに移動してください。
+
+```
+$ cd ~/Work/Ex6
+$ mkdir 6.2
+$ cd 6.2
+```
+
+以下の内容で「main.cpp」という名前のファイルを作成してください。あらかじめ、アプリケーションクラスとスクリーンクラスを準備しておきます。また、先ほどと同様に、可視化するデータは引数で指定することにします。
+
+```c++
+#include <kvs/glut/Application>
+#include <kvs/glut/Screen>
+#include <kvs/StructuredVolumeObject>
+#include <kvs/StructuredVolumeImporter>
+
+int main( int argc, char** argv )
+{
+    kvs::glut::Application app( argc, argv );
+    kvs::glut::Screen screen( &app );
+    screen.show();
+
+    kvs::StructuredVolumeObject* volume = new kvs::StructuredVolumeImporter( argv[1] );
+
+    return app.run();
+}
+```
+
+### レイキャスティング
+レイキャスティング法は、画素ごとに定義される視線に沿って輝度値方程式と呼ばれる積分方程式を解くことによって対応する輝度値（色）を計算し、画像データを生成する手法です。
