@@ -231,4 +231,142 @@ int main( int argc, char** argv )
 ```
 
 ### レイキャスティング
-レイキャスティング法は、画素ごとに定義される視線に沿って輝度値方程式と呼ばれる積分方程式を解くことによって対応する輝度値（色）を計算し、画像データを生成する手法です。
+レイキャスティング法は、画素ごとに定義される視線に沿って輝度値方程式と呼ばれる積分方程式を解くことによって対応する輝度値（色）を計算し、画像データを生成する手法です。1988年に粒子発光モデルに基づくボリュームデータの直接レンダリング手法が発表されて以来、数多くの手法が提案されてきました。
+
+KVSでは、これらの手法のうち最も基本的な手法であるレイキャスティング法と、それをGPUを使って高速化した手法、さらに最近では、レイキャスティング法を基にした手法のボトルネックを解消して、複雑な形状のボリュームデータに対しても対話的な可視化を実現する粒子レンダリング法などを提供しています。ここでは、ボリュームレンダリングの基本的な手法であるレイキャスティング法を使った可視化プログラムを作成します。KVSでは、レイキャスティング法は、kvs::RayCastingRendererというレンダラークラスとして提供されています。以下にその利用例を示します。
+
+```c++
+#include <kvs/RayCastingRenderer>
+```
+
+```c++
+kvs::TransferFunction tfunc( 256 )
+kvs::RayCastingRenderer* renderer = new kvs::RayCastingRenderer();
+renderer->setTransferFunction( tfunc );
+renderer->enableLODControl();
+```
+
+上の例では、デフォルト伝達関数を設定していますが、何も設定をしなかった場合は、デフォルト伝達関数が適用されるようになっていますので、この場合設定する必要はありません。enableLODControlメソッドは、レンダリング時の詳細度制御（Level-of-Detail）を有効にするためのメソッドです。これを有効にした場合、レンダリング時にマウスでの視点変更などが発生した場合に、その変更の最中は粗い画質でレンダリングを行い、変更が終了した時点で高画質でのレンダリングを行います。
+
+レンダラーの設定ができれば、スクリーンクラスのregisterObjectメソッドにオブジェクトとともに登録して可視化します。main.cppを以下のように修正し、コンパイルが終了した後、プログラムを実行し動作を確認してください。
+
+```c++
+#include <kvs/glut/Application>
+#include <kvs/glut/Screen>
+#include <kvs/StructuredVolumeObject>
+#include <kvs/StructuredVolumeImporter>
+#include <kvs/RayCastingRenderer>
+
+int main( int argc, char** argv )
+{
+    kvs::glut::Application app( argc, argv );
+    kvs::glut::Screen screen( &app );
+    screen.show();
+
+    kvs::StructuredVolumeObject* volume = new kvs::StructuredVolumeImporter( argv[1] );
+
+    kvs::TransferFunction tfunc( 256 )
+    kvs::RayCastingRenderer* renderer = new kvs::RayCastingRenderer();
+    renderer->setTransferFunction( tfunc );
+    renderer->enableLODControl();
+
+    screen.registerObject( volume, renderer );
+
+    return app.run();
+}
+```
+
+```
+$ kvsmake -G
+$ kvsmake
+$ ./6.2 ~/Project/KVS.data/lobster.fld
+```
+
+### GPU高速化技術の利用
+KVSでは、GPU高速化技術を利用して実装したレイキャスティングレンダラーも提供しています。ヘッダファイルの追加は必要ありません。先ほど、設定したレンダラーを以下のように修正してください。このレンダラーには、詳細度制御機能がまだ実装されていないので、enableLODControlメソッドを、コメントアウトまたは削除しておいてください。
+
+```c++
+kvs::TransferFunction tfunc( 256 )
+kvs::RayCastingRenderer* renderer = new kvs::RayCastingRenderer();
+renderer->setTransferFunction( tfunc );
+```
+
+### 伝達関数エディタの利用
+先のサンプルコードでは、伝達関数の指定は、コード内で直接指定していました。必要に応じて、addPointメソッドを使って、独自の色関数および不透明度関数を作成することで、いろいろな設定変更が可能となりますが、直接数値での設定は直感的ではなく、一般的には、困難な作業です。KVSでは、伝達関数を直感的に指定するためのユーザインターフェース（伝達関数エディタ）を提供しています。この伝達関数エディタを利用するためには、kvs::glut::TransferFunctionEditorクラスを継承して、applyメソッド内に独自の処理を実装します。以下に、その例を示します。
+
+```c++
+#include <kvs/glut/TransferFunctionEditor>
+
+class MyEditor : public kvs::glut::TransferFunctionEditor
+{
+public:
+
+    MyEditor( kvs::glut::Screen* screen ):
+        kvs::glut::TransferFunctionEditor( screen ){}
+
+    void apply()
+    {
+        typedef kvs::RayCastingRenderer Renderer;
+        Renderer* renderer = Renderer::DownCast( screen()->scene()->renderer() );
+        renderer->setTransferFunction( transferFunction() );
+        screen()->redraw();
+    }
+};
+```
+
+伝達関数クラスの定義ができれば、main関数内で以下のようにしてこのクラスを利用します。
+
+```c++
+MyEditor editor( &screen );
+editor.setVolumeObject( volume );
+editor.show();
+```
+
+プログラム全体を以下に示します。main.cppを修正し、プログラムの実行を確認してください。表示される伝達関数エディタ上で、カラーパレットから色を選択し、表示されているカラーマップ上でマウスをドラッグすると、該当領域のその選択した色を割り当てることができます。マウスをドラッグする位置（高さ方向）によって、既存カラーマップの色と混ざる色の割合が変化します。低い位置でドラッグした場合は薄く混ざり、高い位置でドラッグした場合濃く混ざります。不透明度マップもカラーマップと同様にマップ上をマウスでドラッグして不透明度を割り当てます。ドラッグする位置の高さが不透明度になります。変更した後は、Applyというボタンを押下すると、その設定が可視化結果に反映されます。
+
+```c++
+#include <kvs/glut/Application>
+#include <kvs/glut/Screen>
+#include <kvs/StructuredVolumeObject>
+#include <kvs/StructuredVolumeImporter>
+#include <kvs/RayCastingRenderer>
+#include <kvs/glut/TransferFunctionEditor>
+
+class MyEditor : public kvs::glut::TransferFunctionEditor
+{
+public:
+
+    MyEditor( kvs::glut::Screen* screen ):
+        kvs::glut::TransferFunctionEditor( screen ){}
+
+    void apply()
+    {
+        typedef kvs::RayCastingRenderer Renderer;
+        Renderer* renderer = Renderer::DownCast( screen()->scene()->renderer() );
+        renderer->setTransferFunction( transferFunction() );
+        screen()->redraw();
+    }
+};
+
+int main( int argc, char** argv )
+{
+    kvs::glut::Application app( argc, argv );
+    kvs::glut::Screen screen( &app );
+    screen.show();
+
+    kvs::StructuredVolumeObject* volume = new kvs::StructuredVolumeImporter( argv[1] );
+
+    kvs::TransferFunction tfunc( 256 )
+    kvs::RayCastingRenderer* renderer = new kvs::RayCastingRenderer();
+    renderer->setTransferFunction( tfunc );
+    renderer->enableLODControl();
+
+    screen.registerObject( volume, renderer );
+
+    MyEditor editor( &screen );
+    editor.setVolumeObject( volume );
+    editor.show();
+
+    return app.run();
+}
+```
