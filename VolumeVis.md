@@ -163,3 +163,38 @@ kvs::TransferFunction tfunc( 256 );
 
 先に示した例では、このデフォルト伝達関数を指定しています。ただし、現在のKVSの等値面抽出クラスkvs::Isosurfaceでは、伝達関数に含まれる2つの関数のうち、不透明度関数は使われていません。等値面として抽出されるポリゴンオブジェクトに対して、指定される閾値と色関数から計算される色が割り当てられます。
 
+## 等値面の表示
+それでは、抽出した等値面をポリゴンオブジェクトとして可視化するプログラムを作成します。先に作成したmain.cppを以下のように修正してください。
+
+```c++
+#include <kvs/glut/Application>
+#include <kvs/glut/Screen>
+#include <kvs/StructuredVolumeObject>
+#include <kvs/StructuredVolumeImporter>
+#include <kvs/Isosurface>
+
+int main( int argc, char** argv )
+{
+    kvs::glut::Application app( argc, argv );
+    kvs::glut::Screen screen( &app );
+    screen.show();
+
+    kvs::StructuredVolumeObject* volume = new kvs::StructuredVolumeImporter( argv[1] );
+
+    const double i = ( volume->maxValue() + volume->minValue() ) * 0.5;
+    const kvs::PolygonObject::NormalType n = kvs::PolygonObject::VertexNormal;
+    const bool d = false;
+    const kvs::TransferFunction t( 256 );
+    kvs::PolygonObject* object = new kvs::Isosurface( volume, i, n, d, t );
+
+    return app.run();
+}
+```
+
+保存が出来れば、以下の手順でコンパイルした後、プログラムを実行し、等値面が表示されることを確認してください。
+
+```
+$ kvsmake -G
+$ kvsmake
+$ ./6.1 ~/Project/KVS.data/lobster.fld
+```
