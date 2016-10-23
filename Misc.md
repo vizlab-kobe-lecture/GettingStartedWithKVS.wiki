@@ -37,7 +37,58 @@ float sec = timer.sec();
 std::cout << "Processing time: " << sec << " [sec]" << std::endl;
 ```
 
-## 7.2 コマンドライン引数
+## 7.2 計算関数
+最大値や最小値などを計算する簡単な計算関数をいくつか紹介します。これらの関数を利用するためには、以下のヘッダファイルをインクルードします。
+
+```c++
+#include <kvs/Math>
+```
+
+### kvs::Math::Min
+引数で指定される数値の中から最小の値を返す。
+```c++
+float a = 2.0f;
+float b = 5.0f;
+float c = 1.0f;
+float d = 0.0f;
+float x = kvs::Math::Min( a, b ); // 2.0
+float y = kvs::Math::Min( a, b, c ); // 1.0
+float z = kvs::Math::Min( a, b, c, d ); // 0.0
+```
+
+### kvs::Math::Max
+引数で指定される数値の中から最大の値を返す。
+```c++
+float a = 2.0f;
+float b = 1.0f;
+float c = 4.0f;
+float d = 6.0f;
+float x = kvs::Math::Max( a, b ); // 2.0
+float y = kvs::Math::Max( a, b, c ); // 4.0
+float z = kvs::Math::Max( a, b, c, d ); // 6.0
+```
+
+### kvs::Math::Mix
+指定される割合で線形補間された値を返す。
+```c++
+float x = 1.0f;
+float y = 4.0f;
+float a = 0.2f;
+float z = kvs::Math::Mix( x, y, a ); // x ( 1 - a ) + y * a
+```
+
+### kvs::Math::Clamp
+指定される範囲に収められた値を返す。
+```c++
+float a = 3.0f;
+float low = 1.0f;
+float hight = 5.0f;
+float x = kvs::Math::Clamp( a, low, high ); // 3.0
+float y = kvs::Math::Clamp( a, 1.0f, 2.0f ); // 2.0
+float z = kvs::Math::Clamp( a, 4.0f, 5.0f ); // 4.0
+```
+
+## 7.3 コマンドライン引数
 コマンドラインプログラムを作成する場合、実行時に引数を指定して、その値をプログラム中で取得することができます。通常、C言語プログラムでは、main関数の引数に、「````int argc, char** argv```」という2つの変数を指定することで、プログラム実行時の指定引数を取得します。KVSでは、これらの変数で指定されるオプション指定などを簡単に扱うためのkvs::CommandLineクラスを提供しています。
 
 ```c++
