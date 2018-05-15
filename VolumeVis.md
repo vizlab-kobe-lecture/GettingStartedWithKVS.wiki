@@ -343,7 +343,8 @@ public:
     void apply()
     {
         typedef kvs::RayCastingRenderer Renderer;
-        Renderer* renderer = Renderer::DownCast( screen()->scene()->renderer() );
+        kvs::Scene* scene = static_cast<kvs::glut::Screen*>( screen() )->scene();
+        Renderer* renderer = Renderer::DownCast( scene->renderer() );
         renderer->setTransferFunction( transferFunction() );
         screen()->redraw();
     }
