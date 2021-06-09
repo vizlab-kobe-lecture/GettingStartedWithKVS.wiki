@@ -283,11 +283,11 @@ $ ./6.2 ~/Project/KVS.data/lobster.fld
 ```
 
 ### GPU高速化技術の利用
-KVSでは、GPU高速化技術を利用して実装したレイキャスティングレンダラーも提供しています。ヘッダファイルの追加は必要ありません。先ほど、設定したレンダラーを以下のように修正してください。このレンダラーには、詳細度制御機能がまだ実装されていないので、enableLODControlメソッドを、コメントアウトまたは削除しておいてください。
+KVSでは、GPU高速化技術を利用して実装したレイキャスティングレンダラー（kvs::glsl::RayCastingRenderer）も提供しています。ヘッダファイルの追加は必要ありません。先ほど、設定したレンダラーを以下のように修正してください。このレンダラーには、詳細度制御機能がまだ実装されていないので、enableLODControlメソッドを、コメントアウトまたは削除しておいてください。
 
 ```c++
 kvs::TransferFunction tfunc( 256 )
-kvs::RayCastingRenderer* renderer = new kvs::RayCastingRenderer();
+kvs::glsl::RayCastingRenderer* renderer = new kvs::glsl::RayCastingRenderer();
 renderer->setTransferFunction( tfunc );
 ```
 
@@ -365,6 +365,44 @@ int main( int argc, char** argv )
 
     MyEditor editor( &screen );
     editor.setVolumeObject( volume );
+    editor.show();
+
+    return app.run();
+}
+```
+
+上の例では、kvs::TransferFunctionEditorクラスを継承して伝達関数を反映する方法を示しましたが、継承せずに関数オブジェクト（ラムダ式）を使って直接Apply機能を実装することができます。以下にその例を示します。
+
+```c++
+#include <kvs/Application>
+#include <kvs/Screen>
+#include <kvs/StructuredVolumeObject>
+#include <kvs/StructuredVolumeImporter>
+#include <kvs/RayCastingRenderer>
+#include <kvs/TransferFunctionEditor>
+
+int main( int argc, char** argv )
+{
+    kvs::Application app( argc, argv );
+    kvs::Screen screen( &app );
+    screen.show();
+
+    kvs::StructuredVolumeObject* volume = new kvs::StructuredVolumeImporter( argv[1] );
+
+    kvs::TransferFunction tfunc( 256 )
+    kvs::RayCastingRenderer* renderer = new kvs::RayCastingRenderer();
+    renderer->setTransferFunction( tfunc );
+    renderer->enableLODControl();
+
+    screen.registerObject( volume, renderer );
+
+    kvs::TransferFunctionEditor editor( &screen );
+    editor.setVolumeObject( volume );
+    editor.apply( [&] ( kvs::TransferFunction tfunc )
+    {
+        renderer->setTransferFunction( tfunc );
+        screen.redraw();
+    } );
     editor.show();
 
     return app.run();
