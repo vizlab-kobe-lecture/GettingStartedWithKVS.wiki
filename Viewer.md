@@ -27,44 +27,44 @@ int main( int argc, char** argv )
 }
 ```
 
-アプリケーションクラス（kvs::glut::Application）とスクリーンクラス（kvs::glut::Screen）を利用するために、main.cppの先頭に以下のコードを追加してください。
+アプリケーションクラス（kvs::Application）とスクリーンクラス（kvs::Screen）を利用するために、main.cppの先頭に以下のコードを追加してください。
 
 ```c++
-#include <kvs/glut/Application>
-#include <kvs/glut/Screen>
+#include <kvs/Application>
+#include <kvs/Screen>
 ```
 
 ### アプリケーションクラスの定義
-まずは、アプリケーションクラス（kvs::glut::Application）を定義します。アプリケーションクラスは、プログラム中に一つしか定義することができません。main関数の最初に定義し、ビューワのメインループを発行するrunメソッドをプログラムの最後で実行します。
+まずは、アプリケーションクラス（kvs::Application）を定義します。アプリケーションクラスは、プログラム中に一つしか定義することができません。main関数の最初に定義し、ビューワのメインループを発行するrunメソッドをプログラムの最後で実行します。
 
 ```c++
 int main( int argc, char** argv )
 {
-    kvs::glut::Application app( argc, argv );
+    kvs::Application app( argc, argv );
     // do something
     return app.run();
 }
 ```
 
 ### スクリーンクラスの定義
-次に、スクリーンクラス（kvs::glut::Screen）を定義します。アプリケーションクラス定義後に、スクリーンクラスを定義します。スクリーンクラスは複数定義することができます。定義した数だけウィンドウ（スクリーン）が開きます。スクリーンクラスは、コンストラクタの引数にアプリケーション変数のポインタを指定し、そのあとで、showメソッドを実行することで、ウィンドウを表示します。
+次に、スクリーンクラス（kvs::Screen）を定義します。アプリケーションクラス定義後に、スクリーンクラスを定義します。スクリーンクラスは複数定義することができます。定義した数だけウィンドウ（スクリーン）が開きます。スクリーンクラスは、コンストラクタの引数にアプリケーション変数のポインタを指定し、そのあとで、showメソッドを実行することで、ウィンドウを表示します。
 
 ```c++
-kvs::glut::Screen screen( &app );
+kvs::Screen screen( &app );
 screen.show();
 ```
 
 先のmain.cppを以下のように修正し、動作を確認します。
 
 ```c++
-#include <kvs/glut/Application>
-#include <kvs/glut/Screen>
+#include <kvs/Application>
+#include <kvs/Screen>
 
 int main( int argc, char** argv )
 {
-    kvs::glut::Application app( argc, argv );
+    kvs::Application app( argc, argv );
 
-    kvs::glut::Screen screen( &app );
+    kvs::Screen screen( &app );
     screen.show();
 
     return app.run();
@@ -91,14 +91,14 @@ $ cd 4.2
 以下の内容で「main.cpp」という名前のファイルを作成してください。4.1で作成したプログラムと同じですので、それをコピーして利用しても構いません。
 
 ```c++
-#include <kvs/glut/Application>
-#include <kvs/glut/Screen>
+#include <kvs/Application>
+#include <kvs/Screen>
 
 int main( int argc, char** argv )
 {
-    kvs::glut::Application app( argc, argv );
+    kvs::Application app( argc, argv );
 
-    kvs::glut::Screen screen( &app );
+    kvs::Screen screen( &app );
     screen.show();
 
     return app.run();
@@ -127,16 +127,16 @@ screen.registerObject( object );
 main.cppを以下のように修正し、動作を確認します。
 
 ```c++
-#include <kvs/glut/Application>
-#include <kvs/glut/Screen>
+#include <kvs/Application>
+#include <kvs/Screen>
 #include <kvs/PolygonObject>
 #include <kvs/PolygonImporter>
 
 int main( int argc, char** argv )
 {
-    kvs::glut::Application app( argc, argv );
+    kvs::Application app( argc, argv );
 
-    kvs::glut::Screen screen( &app );
+    kvs::Screen screen( &app );
     screen.show();
 
     kvs::PolygonObject* object = new kvs::PolygonImporter( "~/Project/KVS.data/bunny.ply" );
@@ -168,16 +168,16 @@ $ cd 4.3
 以下の内容で「main.cpp」という名前のファイルを作成してください。4.2で作成したプログラムと同じですので、それをコピーして利用しても構いません。
 
 ```c++
-#include <kvs/glut/Application>
-#include <kvs/glut/Screen>
+#include <kvs/Application>
+#include <kvs/Screen>
 #include <kvs/PolygonObject>
 #include <kvs/PolygonImporter>
 
 int main( int argc, char** argv )
 {
-    kvs::glut::Application app( argc, argv );
+    kvs::Application app( argc, argv );
 
-    kvs::glut::Screen screen( &app );
+    kvs::Screen screen( &app );
     screen.show();
 
     kvs::PolygonObject* object = new kvs::PolygonImporter( "~/Project/KVS.data/bunny.ply" );
@@ -211,17 +211,17 @@ screen.registerObject( object, renderer );
 main.cppを以下のように修正し、動作を確認します。
 
 ```c++
-#include <kvs/glut/Application>
-#include <kvs/glut/Screen>
+#include <kvs/Application>
+#include <kvs/Screen>
 #include <kvs/PolygonObject>
 #include <kvs/PolygonImporter>
 #include <kvs/PolygonRenderer>
 
 int main( int argc, char** argv )
 {
-    kvs::glut::Application app( argc, argv );
+    kvs::Application app( argc, argv );
 
-    kvs::glut::Screen screen( &app );
+    kvs::Screen screen( &app );
     screen.show();
 
     kvs::PolygonObject* object = new kvs::PolygonImporter( "~/Project/KVS.data/bunny.ply" );
