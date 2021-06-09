@@ -300,14 +300,13 @@ renderer->setTransferFunction( tfunc );
 class MyEditor : public kvs::TransferFunctionEditor
 {
 public:
-
     MyEditor( kvs::Screen* screen ):
         kvs::TransferFunctionEditor( screen ){}
 
     void apply()
     {
-        typedef kvs::RayCastingRenderer Renderer;
-        kvs::Scene* scene = static_cast<kvs::Screen*>( screen() )->scene();
+        using Renderer = kvs::RayCastingRenderer;
+        kvs::Scene* scene = kvs::Screen::DownCast( screen() )->scene();
         Renderer* renderer = Renderer::DownCast( scene->renderer() );
         renderer->setTransferFunction( transferFunction() );
         screen()->redraw();
@@ -336,14 +335,13 @@ editor.show();
 class MyEditor : public kvs::TransferFunctionEditor
 {
 public:
-
     MyEditor( kvs::Screen* screen ):
         kvs::TransferFunctionEditor( screen ){}
 
     void apply()
     {
-        typedef kvs::RayCastingRenderer Renderer;
-        kvs::Scene* scene = static_cast<kvs::Screen*>( screen() )->scene();
+        using Renderer = kvs::RayCastingRenderer;
+        kvs::Scene* scene = kvs::Screen::DownCast( screen() )->scene();
         Renderer* renderer = Renderer::DownCast( scene->renderer() );
         renderer->setTransferFunction( transferFunction() );
         screen()->redraw();
