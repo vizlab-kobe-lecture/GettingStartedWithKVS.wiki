@@ -142,10 +142,19 @@ kvs::Vec2 b( 3.0f, 4.0f );
 float d = a.dot( b ); // ベクトルaとベクトルbの内積をdに代入する。
 ```
 
-* 表示：print
+* 表示：operator <<
 ```c++
 kvs::Vec2 a( 1.0f, 2.0f );
-a.print(); // 「std::cout << a << std::endl;」と同じ。
+std::cout << a << std::endl; // "1 2"
+```
+
+* 整形表示：format
+```c++
+kvs::Vec2 a( 1.0f, 2.0f );
+std::cout << a.format() << std::endl; // "[1, 2]"
+std::cout << a.format(" ") << std::endl; // 区切り文字の指定："[1 2]"
+std::cout << a.format("<", ">") << std::endl; // 括弧文字の指定："<1 2>"
+std::cout << a.format(", ", "(", ")") << std::endl; // 区切り文字＋括弧文字の指定："(1, 2)"
 ```
 
 ### 3次元ベクトルクラスと4次元ベクトルクラス
@@ -361,10 +370,30 @@ kvs::Mat2 a( 1.0f, 2.0f, 3.0f, 4.0f );
 float t = a.trace();
 ```
 
-* 表示：print
+* 表示：operator <<
 ```c++
 kvs::Mat2 a( 1.0f, 2.0f, 3.0f, 4.0f );
-a.print();
+std::cout << a << std::endl;
+// "1 2"
+// "3 4"
+```
+
+* 整形表示：format
+```c++
+kvs::Mat2 a( 1.0f, 2.0f, 3.0f, 4.0f );
+std::cout << a.format() << std::endl; // "[[1, 2], [3, 4]]"
+std::cout << a.format(true) << std::endl; // 改行の指定
+// "[[1, 2],"
+// " [3, 4]]"
+std::cout << a.format(true,kvs::Indent(4)) << std::endl; // 改行+インデントの指定
+// "    [[1, 2],"
+// "     [3, 4]]"
+std::cout << a.format(",", false) << std::endl; // 区切り文字＋改行なしの指定
+// "[[1,2],[3,4]]"
+std::cout << a.format("(", ")", false) << std::endl; // 括弧文字＋改行なしの指定
+// "((1, 2), (3, 4))"
+std::cout << a.format(",", "<", ">", false) << std::endl; // 区切り文字＋括弧文字＋改行なしの指定
+// "<<1,2>,<3,4>>"
 ```
 
 ### 3x3行列と4x4行列
