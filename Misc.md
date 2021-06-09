@@ -74,7 +74,7 @@ float z = kvs::Math::Max( a, b, c, d ); // 6.0
 float x = 1.0f;
 float y = 4.0f;
 float a = 0.2f;
-float z = kvs::Math::Mix( x, y, a ); // x ( 1 - a ) + y * a
+float z = kvs::Math::Mix( x, y, a ); // x * ( 1 - a ) + y * a
 ```
 
 ### kvs::Math::Clamp
