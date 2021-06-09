@@ -228,19 +228,19 @@ KVSでは、画像オブジェクト（kvs::ImageObject）は、画像レンダ�
 #include <kvs/ImageRenderer>
 ```
 
-画像表示プログラムの作成には、前の章で説明したkvs::glut::Applicationクラスとkvs::glut::Screenクラスを利用します。main.cppを以下のように修正してください。
+画像表示プログラムの作成には、前の章で説明したkvs::Applicationクラスとkvs::Screenクラスを利用します。main.cppを以下のように修正してください。
 
 ```c++
-#include <kvs/glut/Application>
-#include <kvs/glut/Screen>
+#include <kvs/Application>
+#include <kvs/Screen>
 #include <kvs/ImageObject>
 #include <kvs/ImageRenderer>
 #include <kvs/ImageImporter>
 
 int main( int argc, char** argv )
 {
-    kvs::glut::Application app( argc, argv );
-    kvs::glut::Screen screen( &app );
+    kvs::Application app( argc, argv );
+    kvs::Screen screen( &app );
     screen.show();
 
     kvs::ImageObject* object = new kvs::ImageImporter( "../5.1/rainbow.bmp" );
